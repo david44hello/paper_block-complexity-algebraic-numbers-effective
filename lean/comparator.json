@@ -1,0 +1,28 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "BlockComplexity.complexity_certificate",
+    "BlockComplexity.periodic_approximation",
+    "BlockComplexity.rational_separation",
+    "BlockComplexity.period_hyperplane_exclusion",
+    "BlockComplexity.common_height_box",
+    "BlockComplexity.trace_descent",
+    "BlockComplexity.morse_hedlund",
+    "BlockComplexity.rational_of_low_complexity",
+    "BlockComplexity.irrational_complexity",
+    "BlockComplexity.CF.palindrome_simultaneous",
+    "BlockComplexity.CF.periodic_quadratic_prefix",
+    "BlockComplexity.CF.actual_palindrome",
+    "BlockComplexity.uniform_complexity_transfer",
+    "BlockComplexity.primitive_stammer_point",
+    "BlockComplexity.polynomial_separation",
+    "BlockComplexity.CF.algebraic_stammer_denominator"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

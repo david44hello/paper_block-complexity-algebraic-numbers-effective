@@ -1,0 +1,291 @@
+version: v0.4
+project:
+  name: >-
+    Unconditional Base-b Stammering, Trace Descent, Continued-Fraction Approximation, and
+    Logarithmic Inversion Engines for Algebraic Block Complexity (Lemmas 2.3-2.4 and Sections 3, 5)
+  description: >-
+    A Lean 4.35.0 formalization of the unconditional base-b stammering, rational/polynomial
+    separation, trace-descent, continued-fraction, and logarithmic threshold-inversion engines from
+    "The Block Complexity of Algebraic Numbers Is Effectively Superlinear" (Dave Goel, v1.04,
+    23 pp.). The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 239 lines,
+    16 deliberate statement-side sorry placeholders) compares sixteen 100% unconditional theorems
+    with exact definition matching strictly on Lean's three standard axioms (propext,
+    Classical.choice, Quot.sound): (1)-(4) BlockComplexity.complexity_certificate,
+    BlockComplexity.periodic_approximation, BlockComplexity.period_hyperplane_exclusion, and
+    BlockComplexity.primitive_stammer_point (Theorem 1.1 / Section 3 base-b stammering, periodic
+    rational approximants, prime-divisor saving, primitive 3-coordinate Subspace point bound, and
+    long-period bounded-height hyperplane exclusion); (5)-(6) BlockComplexity.rational_separation
+    and BlockComplexity.polynomial_separation (Lemma 2.3 rational Liouville and resultant/Mahler
+    polynomial separation); (7)-(8) BlockComplexity.common_height_box and
+    BlockComplexity.trace_descent (Lemma 2.4 complete: common integer denominator height box and
+    primitive integral normal with max |z_i| <= [K:Q] * mulHeight(y)); (9)-(12)
+    BlockComplexity.morse_hedlund, BlockComplexity.rational_of_low_complexity,
+    BlockComplexity.irrational_complexity, and BlockComplexity.uniform_complexity_transfer
+    (Theorem 1.2 base: Morse-Hedlund, rationality of low-complexity digit streams, p(n) >= n+1 for
+    irrationals, and uniform sixth-power logarithmic threshold inversion); and (13)-(16)
+    BlockComplexity.CF.palindrome_simultaneous, BlockComplexity.CF.periodic_quadratic_prefix,
+    BlockComplexity.CF.actual_palindrome, and BlockComplexity.CF.algebraic_stammer_denominator
+    (Theorem 1.4 / Section 5 continued-fraction palindromes, quadratic cylinder approximants, and
+    degree >= 3 algebraic stammer denominator bound). A separate isolated companion library
+    (lean/Companion.lean and 4 lean/Companion/* modules, never imported by BlockComplexity.lean,
+    RegistryChallenge.lean, or RegistrySolution.lean) restates the UNREFEREED December 7, 2026
+    Subspace, Ridout, and Roth statements as explicit named Prop interfaces (zero Lean axioms) and
+    proves BlockCompanion.rational_subspace_transfer (Lemma 2.5), BlockCompanion.ridout_run, and
+    BlockCompanion.runs_excluded (Theorem 1.3(1)). Full effective stammering, superlinear
+    block-complexity, Subspace-driven run-exclusion, and continued-fraction thresholds (full
+    Theorems 1.1, 1.2, 1.3(2), 1.4, and Proposition 6.1) are NOT formalized in Lean.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J68
+  - 11A63
+  - 11J87
+  - 11J70
+  - 68R15
+sources:
+- title: "The Block Complexity of Algebraic Numbers Is Effectively Superlinear"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.25066953
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25066953
+  relationship: formalizes
+- title: "On the complexity of algebraic numbers I. Expansions in integer bases"
+  authors:
+  - Boris Adamczewski
+  - Yann Bugeaud
+  id: 10.4007/annals.2007.165.547
+  type: paper
+  location: https://doi.org/10.4007/annals.2007.165.547
+  relationship: background
+- title: "Sur la complexite des nombres algebriques"
+  authors:
+  - Boris Adamczewski
+  - Yann Bugeaud
+  - Florian Luca
+  id: 10.1016/j.crma.2004.04.012
+  type: paper
+  location: https://doi.org/10.1016/j.crma.2004.04.012
+  relationship: background
+- title: "On two notions of complexity of algebraic numbers"
+  authors:
+  - Yann Bugeaud
+  - Jan-Hendrik Evertse
+  id: 10.4064/aa133-3-3
+  type: paper
+  location: https://doi.org/10.4064/aa133-3-3
+  relationship: background
+- title: "Automatic continued fractions are transcendental or quadratic"
+  authors:
+  - Yann Bugeaud
+  id: 10.24033/asens.2208
+  type: paper
+  location: https://doi.org/10.24033/asens.2208
+  relationship: background
+- title: "Symbolic Dynamics"
+  authors:
+  - Marston Morse
+  - Gustav A. Hedlund
+  id: 10.2307/2371264
+  type: paper
+  location: https://doi.org/10.2307/2371264
+  relationship: background
+status:
+  completeness: partial
+  scope: >-
+    Compares sixteen unconditional theorems in lean/RegistryChallenge.lean (239 lines, 16
+    deliberate statement-side sorry placeholders) and lean/RegistrySolution.lean:
+    BlockComplexity.complexity_certificate, BlockComplexity.periodic_approximation,
+    BlockComplexity.period_hyperplane_exclusion, BlockComplexity.primitive_stammer_point,
+    BlockComplexity.rational_separation, BlockComplexity.polynomial_separation,
+    BlockComplexity.common_height_box, BlockComplexity.trace_descent, BlockComplexity.morse_hedlund,
+    BlockComplexity.rational_of_low_complexity, BlockComplexity.irrational_complexity,
+    BlockComplexity.uniform_complexity_transfer, BlockComplexity.CF.palindrome_simultaneous,
+    BlockComplexity.CF.periodic_quadratic_prefix, BlockComplexity.CF.actual_palindrome, and
+    BlockComplexity.CF.algebraic_stammer_denominator, supported by 17 unconditional modules under
+    lean/BlockComplexity/ plus root lean/BlockComplexity.lean and lean/RegistrySolution.lean (19
+    unconditional zero-sorry proof modules; plus isolated companion lean/Companion.lean and 4
+    lean/Companion/* modules giving 24 zero-sorry proof modules total; zero sorry, zero custom Lean
+    axioms, zero native_decide). Isolated companion Companion/* (never imported by
+    BlockComplexity.lean, RegistryChallenge.lean, or RegistrySolution.lean) restates the UNREFEREED
+    December 7, 2026 Subspace, Ridout, and Roth statements as explicit named Prop interfaces and
+    proves rational_subspace_transfer (Lemma 2.5), ridout_run, and runs_excluded (Theorem 1.3(1)).
+    Does NOT formalize full Theorems 1.1, 1.2, 1.3(2), 1.4, or Proposition 6.1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, an OpenAI Codex prover session authored the Lean 4.35.0 proof
+      library (lean/BlockComplexity/), isolated companion (lean/Companion/), and challenge/solution
+      statements (including a logarithmic-inversion lemma contributed by an auxiliary solver
+      session); a Google Gemini coordinating session unified all 16 unconditional theorems into one
+      pure Apache-2.0 Palomar Comparator slate and assembled the claim maps, audit scripts, and
+      metadata; and an independent Google Gemini verifier session (separate run, zero code authored)
+      audited statements against the frozen v1.04 manuscript and independently verified the cold
+      build, kernel axiom reports, kernel replay, and comparator checks.
+fidelity:
+  divergences: >-
+    (1) Partial paper scope: global effective stammering, superlinear block-complexity,
+    Subspace-driven run-exclusion, and continued-fraction Subspace thresholds (full Theorems 1.1,
+    1.2, 1.3(2), 1.4, Proposition 6.1, and Galois-conjugate frame assembly) are NOT formalized
+    unconditionally in Lean.
+    (2) Abstract/stronger generality in formalized steps: trace_descent holds over an arbitrary
+    number field K and finite index set; polynomial_separation holds for any irreducible integral f
+    and nonzero g of smaller degree; uniform_complexity_transfer holds for any indexed family
+    satisfying the sixth-power threshold hypothesis; periodic_approximation covers overlapping
+    occurrences and all-maximal-digit periods.
+    (3) Isolated UNREFEREED companion (Companion.lean and 4 Companion/* modules, never imported by
+    Comparator or BlockComplexity): restates the December 7, 2026 statements-only Subspace, Ridout,
+    and Roth inequalities as explicit named Prop interfaces (zero Lean axioms) and proves
+    rational_subspace_transfer, ridout_run, and runs_excluded conditionally.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Pending independent statement audit and cold verification receipts (cold build, PrintAxioms,
+    kernel replay, and sandboxed lake comparator).
+alignment:
+  namespace: BlockComplexity
+  statements:
+  - source: >-
+      Theorem 1.1 / Section 3 (base-b stammering certificate): certifies repeated length-n block,
+      reduced periodic approximant p/q dividing b^r(b^s-1), prime-factor saving, and Liouville
+      length bound for real algebraic roots.
+    lean: BlockComplexity.complexity_certificate
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in BlockComplexity.Certificates.
+  - source: >-
+      Section 3 (periodic radix approximation): exact periodic continuation value B/D and error
+      <= b^(-(r+s+t)) including overlapping occurrences.
+    lean: BlockComplexity.periodic_approximation
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in BlockComplexity.Radix.
+  - source: >-
+      Lemma 2.3 (rational Liouville separation): 1 <= d * (2 * weight f)^d * q^d * |x - p/q| for
+      real roots of irreducible integral polynomials of degree d >= 2.
+    lean: BlockComplexity.rational_separation
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in BlockComplexity.Liouville.
+  - source: >-
+      Section 3 (long-period bounded-height hyperplane exclusion): a nonzero integral normal
+      bounded by Z annihilating (b^(r+s), b^r, B) forces b^s <= 4 d (2 * weight f)^d Z^(d+1).
+    lean: BlockComplexity.period_hyperplane_exclusion
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in BlockComplexity.Hyperplane.
+  - source: >-
+      Lemma 2.4 (common height box): common positive integer denominator clearing a normalized
+      number-field tuple with archimedean conjugates bounded by mulHeight.
+    lean: BlockComplexity.common_height_box
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in BlockComplexity.TraceBox.
+  - source: >-
+      Lemma 2.4 (complete trace descent): nonzero primitive integral normal z annihilating every
+      rational vector in ker(y) with max |z_i| <= [K:Q] * mulHeight(y).
+    lean: BlockComplexity.trace_descent
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in BlockComplexity.TraceDescent.
+  - source: >-
+      Section 1 (Morse-Hedlund theorem): p(n) <= n implies eventual periodicity with r + s <= p(n).
+    lean: BlockComplexity.morse_hedlund
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in BlockComplexity.Hedlund.
+  - source: >-
+      Section 1 (rationality of low-complexity digit streams): p(n) <= n for canonical base-b
+      digits yields an explicit rational representation.
+    lean: BlockComplexity.rational_of_low_complexity
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in BlockComplexity.Irrational.
+  - source: >-
+      Section 1 (irrational block complexity): every irrational real has complexity >= n + 1 in
+      every base b >= 2.
+    lean: BlockComplexity.irrational_complexity
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in BlockComplexity.Irrational.
+  - source: >-
+      Section 5 / Theorem 1.4 (palindromic continued-fraction simultaneous approximation): symmetric
+      continuant matrix giving |qx-p| <= 1/q, |qx^2-p'| <= 3/q, and |p'q-p^2| = 1.
+    lean: BlockComplexity.CF.palindrome_simultaneous
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in BlockComplexity.Continuants.
+  - source: >-
+      Section 5 / Theorem 1.4 (periodic continued-fraction quadratic prefix): stammer prefix WUV
+      admits a quadratic cylinder approximant with coefficients <= 4 q(W) q(WU) and error <= q(WUV)^(-2).
+    lean: BlockComplexity.CF.periodic_quadratic_prefix
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in BlockComplexity.Cylinders.
+  - source: >-
+      Section 5 / Theorem 1.4 (actual Gauss-map palindromic approximation): simultaneous
+      approximation on actual reciprocal-floor continued-fraction digits of an irrational in (0,1).
+    lean: BlockComplexity.CF.actual_palindrome
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in BlockComplexity.Gauss.
+  - source: >-
+      Section 3 / Theorem 1.2 (uniform logarithmic threshold inversion): explicit sixth-power
+      threshold implies (2K)^(-1/6) n (log n)^(1/6) / (log log n)^(7/6) < p_j(n) uniformly once
+      log n >= max(e^7, (1290240 K)^2, 2B).
+    lean: BlockComplexity.uniform_complexity_transfer
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in BlockComplexity.Inversion.
+  - source: >-
+      Section 3 / Theorem 1.1 (primitive stammer Subspace point): primitive 3-coordinate tuple
+      whose combined archimedean and b-adic product is <= b^(-t).
+    lean: BlockComplexity.primitive_stammer_point
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in BlockComplexity.SubspacePoint.
+  - source: >-
+      Lemma 2.3 (resultant/Mahler polynomial separation): 1 <= (weight f)^(deg g) * (weight g)^(deg f - 1) * ||g(z)||
+      for irreducible f and nonzero g of smaller degree.
+    lean: BlockComplexity.polynomial_separation
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in BlockComplexity.PolynomialSeparation.
+  - source: >-
+      Section 5 / Theorem 1.4 (algebraic continued-fraction stammer denominator bound):
+      q(WUV)^2 <= (weight f)^2 * (12 q(W) q(WU))^d for algebraic irrationals of degree d >= 3.
+    lean: BlockComplexity.CF.algebraic_stammer_denominator
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in BlockComplexity.AlgebraicCF.

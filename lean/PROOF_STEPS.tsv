@@ -1,0 +1,23 @@
+step_id	module	declaration	depends_on	role
+1	BlockComplexity.Words	BlockComplexity.complexity; BlockComplexity.Stammers	Mathlib	Word factor complexity and stammering predicate
+2	BlockComplexity.Radix	BlockComplexity.periodic_approximation	BlockComplexity.Words	Comparator target 2: exact periodic continuation value and radix error <= b^(-(r+s+t))
+3	BlockComplexity.PrimePart	(prime-factor denominator saving lemmas)	Mathlib	Local p-adic denominator saving for divisors of b^r(b^s-1)
+4	BlockComplexity.Liouville	BlockComplexity.rational_separation	Mathlib	Comparator target 3: Lemma 2.3 rational Liouville separation bound
+5	BlockComplexity.Certificates	BlockComplexity.complexity_certificate	BlockComplexity.Radix; BlockComplexity.PrimePart; BlockComplexity.Liouville	Comparator target 1: unified base-b stammering, rational approximant, prime saving, and Liouville length certificate
+6	BlockComplexity.Hyperplane	BlockComplexity.period_hyperplane_exclusion	BlockComplexity.Certificates	Comparator target 4: long-period bounded-height hyperplane exclusion b^s <= 4 d (2P)^d Z^(d+1)
+7	BlockComplexity.SubspacePoint	BlockComplexity.primitive_stammer_point	BlockComplexity.Radix; BlockComplexity.PrimePart	Comparator target 14: primitive 3-coordinate Subspace point with real/p-adic product <= b^(-t)
+8	BlockComplexity.TraceBox	BlockComplexity.common_height_box	Mathlib	Comparator target 5: common integer denominator and archimedean height box for normalized tuples
+9	BlockComplexity.TraceDescent	BlockComplexity.trace_descent	BlockComplexity.TraceBox	Comparator target 6: Lemma 2.4 primitive integral normal with max |z_i| <= [K:Q] * mulHeight(y)
+10	BlockComplexity.Hedlund	BlockComplexity.morse_hedlund	BlockComplexity.Words	Comparator target 7: Morse-Hedlund eventual periodicity for p(n) <= n
+11	BlockComplexity.Irrational	BlockComplexity.rational_of_low_complexity; BlockComplexity.irrational_complexity	BlockComplexity.Hedlund; BlockComplexity.Radix	Comparator targets 8 & 9: explicit rationality for low complexity and p(n) >= n+1 for irrationals
+12	BlockComplexity.Continuants	BlockComplexity.CF.palindrome_simultaneous	Mathlib	Comparator target 10: symmetric continuant simultaneous approximation for palindromic words
+13	BlockComplexity.Cylinders	BlockComplexity.CF.periodic_quadratic_prefix	BlockComplexity.Continuants	Comparator target 11: quadratic cylinder approximant for periodic continued-fraction prefix WUV
+14	BlockComplexity.Gauss	BlockComplexity.CF.actual_palindrome	BlockComplexity.Continuants	Comparator target 12: palindromic approximation on actual Gauss-map continued-fraction digits
+15	BlockComplexity.PolynomialSeparation	BlockComplexity.polynomial_separation	Mathlib	Comparator target 15: Lemma 2.3 resultant/Mahler-measure polynomial separation
+16	BlockComplexity.AlgebraicCF	BlockComplexity.CF.algebraic_stammer_denominator	BlockComplexity.Cylinders; BlockComplexity.Gauss; BlockComplexity.PolynomialSeparation	Comparator target 16: degree >= 3 algebraic continued-fraction stammer denominator bound
+17	BlockComplexity.Inversion	BlockComplexity.uniform_complexity_transfer	Mathlib	Comparator target 13: uniform sixth-power logarithmic threshold inversion
+18	RegistrySolution	(re-exports all 16 targets)	BlockComplexity.*	Unified Palomar Comparator solution module (isolated from Companion)
+19	Companion.Subspace	BlockCompanion.AnnouncedEffectiveSubspace	Mathlib	Isolated UNREFEREED Subspace Prop interface (never imported by Comparator or BlockComplexity)
+20	Companion.RationalTransfer	BlockCompanion.rational_subspace_transfer	Companion.Subspace; BlockComplexity.TraceDescent	Isolated UNREFEREED companion: Lemma 2.5 rational transfer deduction
+21	Companion.ApproximationInputs	BlockCompanion.AnnouncedRidout; BlockCompanion.AnnouncedRoth; BlockCompanion.ridout_run	BlockComplexity.Certificates	Isolated UNREFEREED companion: Ridout/Roth Prop interfaces and ridout_run
+22	Companion.RunThreshold	BlockCompanion.runs_excluded	Companion.ApproximationInputs	Isolated UNREFEREED companion: Theorem 1.3(1) explicit logarithmic run-exclusion threshold
