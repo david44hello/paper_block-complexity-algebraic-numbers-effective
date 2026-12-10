@@ -1,7 +1,7 @@
 # The Block Complexity of Algebraic Numbers Is Effectively Superlinear
 
 **Author:** Dave Goel  
-**Version:** v1.03 (December 10, 2026)
+**Version:** v1.04 (December 10, 2026)
 
 ## Overview
 
@@ -14,8 +14,8 @@ We prove that the block complexity of the base-$b$ expansion of a real algebraic
 
 ## Contents
 
-- `paper/block_complexity_algebraic_numbers_v1.03.pdf` — the preprint (23 pages).
-- `paper/block_complexity_algebraic_numbers_v1.03.tex` — single-file LaTeX source of the PDF above.
+- `paper/block_complexity_algebraic_numbers_v1.04.pdf` — the preprint (23 pages).
+- `paper/block_complexity_algebraic_numbers_v1.04.tex` — single-file LaTeX source of the PDF above.
 
 ## License
 

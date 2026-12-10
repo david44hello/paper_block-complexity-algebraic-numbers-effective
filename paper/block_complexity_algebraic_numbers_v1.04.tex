@@ -103,7 +103,8 @@ where the digits do not end in an infinite string of $b-1$, and let $\bu(\xi,b)=
 \node[font=\small\bfseries] at (3.20,4.50) {Before this paper};
 \draw[black!45,rounded corners=3pt] (0,0) rectangle (6.40,4.20);
 \fill[priorgreen] (0.58,0.56) -- (5.45,3.62) -- (0.58,3.62) -- cycle;
-\fill[white] (0.58,0.56) -- (6.05,1.92) -- (6.05,3.62) -- (5.45,3.62) -- cycle;
+\fill[failred!12] (0.58,0.56) -- (6.05,0.56) -- (6.05,1.92) -- cycle;
+\fill[black!6] (0.58,0.56) -- (6.05,1.92) -- (6.05,3.62) -- (5.45,3.62) -- cycle;
 \fill[pattern={Lines[angle=45,distance=5.5pt,line width=0.35pt]},pattern color=black!42]
   (0.58,0.56) -- (6.05,1.92) -- (6.05,3.62) -- (5.45,3.62) -- cycle;
 \draw[->,line width=0.65pt] (0.58,0.56) -- (6.18,0.56);
@@ -128,12 +129,13 @@ where the digits do not end in an infinite string of $b-1$, and let $\bu(\xi,b)=
 \node[font=\small\bfseries] at (3.20,4.50) {After this paper};
 \draw[black!45,rounded corners=3pt] (0,0) rectangle (6.40,4.20);
 \fill[priorgreen] (0.58,0.56) -- (3.20,2.206) -- (3.20,3.62) -- (0.58,3.62) -- cycle;
-\fill[white] (0.58,0.56) -- (3.20,1.211) -- (3.20,2.206) -- cycle;
+\fill[failred!12] (0.58,0.56) -- (6.05,0.56) -- (6.05,1.92) -- cycle;
+\fill[black!6] (0.58,0.56) -- (3.20,1.211) -- (3.20,2.206) -- cycle;
 \fill[pattern={Lines[angle=45,distance=5.5pt,line width=0.35pt]},pattern color=black!42]
   (0.58,0.56) -- (3.20,1.211) -- (3.20,2.206) -- cycle;
 \fill[newgreen!90!black] (3.20,2.206) -- (5.45,3.62) -- (3.20,3.62) -- cycle;
-\fill[white] (3.20,1.211) -- (6.05,1.92) -- (6.05,3.62) -- (5.45,3.62) -- (3.20,2.206) -- cycle;
-\node[tiny,text=black!70,align=center] at (4.92,2.46) {excluded};
+\fill[failred!32] (3.20,1.211) -- (6.05,1.92) -- (6.05,3.62) -- (5.45,3.62) -- (3.20,2.206) -- cycle;
+\node[tiny,font=\scriptsize\bfseries,text=failred!90!black,align=center] at (4.92,2.46) {excluded};
 \node[tiny,font=\scriptsize\bfseries,text=white] at (4.00,3.26) {$p>Cn$};
 \draw[->,line width=0.65pt] (0.58,0.56) -- (6.18,0.56);
 \node[lab,anchor=south east,inner sep=1pt] at (6.12,0.74) {$n$};
