@@ -84,6 +84,26 @@ Recorded honestly in `CLAIM_MAP.tsv`:
 
 ## 4. Verification
 
-Pending independent statement audit and cold verification receipts (`scripts/check.sh`,
-`PrintAxioms.lean`, `scripts/kernel_replay.sh` + standalone `nanoda 0.4.32`, and sandboxed
-`bwrap` `lake comparator`).
+Independently verified in a cold Lean 4.35.0 environment on commit `9cd15f13` (with all `26`
+`.lean` files, `comparator.json`, `CLAIM_MAP.tsv`, `PROOF_STEPS.tsv`, `AUDIT.md`, scripts, and
+manifests unchanged in this receipt commit):
+
+- **Cold `scripts/check.sh`:** `Build completed successfully (4001 jobs)`, `0` errors across all
+  `24` zero-sorry proof modules (`19` distinct mapped declarations across `7` mapped / `2` unmapped
+  rows matching `AUDIT.md`).
+- **Axiom Audit (`PrintAxioms.lean` `16/16` & full-library probe `42/42`):** All `42/42` public
+  theorems (including isolated `Companion/*`) depend strictly on
+  `[propext, Classical.choice, Quot.sound]` (`0` custom axioms, `0` `native_decide`).
+- **Whole-Library Kernel Replay (`scripts/kernel_replay.sh`, `64,778` declaration records,
+  `119/119` safe names, `SHA-256 3fc30d2f...`):** `leanchecker` `.olean` replay accepted `21`
+  modules (`2` declaration-free parents, `23` inventoried, `263 s`, `3.3 GB` RSS); all `6/6`
+  bundled export checkers accepted (`leanchecker --from-export`,
+  `leanchecker-paranoid --from-export`, `lean4lean --import` `64,775` decls, bundled `nanoda`
+  `66,994` decls, `con-leche --verified` `64,778` decls, `con-ron --verified` `64,778` decls), plus
+  7th kernel standalone `nanoda 0.4.32` (`66,994` decls, `0` errors), strictly on
+  `propext, Quot.sound, Classical.choice`.
+- **Sandboxed `bwrap` `lake comparator` (`4/4` PASS, all `16` targets, `"definition_names": []`):**
+  (i) standard (`Your solution is okay!`, `3,947` jobs), (ii) external standalone `nanoda 0.4.32`
+  (`Your solution is okay!`), (iii) `--paranoid` (all `6/6` bundled kernels accepted on
+  `64,674`/`64,677` decls: `Your solution is okay!`), and (iv) negative-control mutation in
+  `BlockComplexity.irrational_complexity` (`n+1` -> `n+2`) rejected (`exit 1`).
