@@ -1,7 +1,7 @@
 \documentclass[11pt,reqno]{amsart}
 
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,enumitem}
 \usepackage[margin=1in]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,patterns.meta,calc,decorations.pathreplacing}
@@ -28,6 +28,9 @@
 \newunicodechar{ε}{\ensuremath{\varepsilon}}
 \usepackage{cite}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
 
 \hypersetup{
   pdftitle={The Block Complexity of Algebraic Numbers Is Effectively Superlinear},
@@ -69,7 +72,7 @@
 \DeclareMathOperator{\Gal}{Gal}
 \DeclareMathOperator{\ord}{ord}
 
-\title[The block complexity of algebraic numbers]{The Block Complexity of Algebraic Numbers Is Effectively Superlinear}
+\title[The block complexity of algebraic numbers]{The Block Complexity of Algebraic Numbers\\Is Effectively Superlinear}
 \author{Dave Goel}
 \subjclass[2020]{Primary 11J68; Secondary 11A63, 11J87, 11J70, 68R15}
 \keywords{block complexity, subword complexity, $b$-ary expansions, continued fractions, algebraic numbers, Subspace Theorem, Ridout's theorem, effective methods}
@@ -80,13 +83,24 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 9, 2026. This version: December 10, 2026.
+\footnotesize First version: December 9, 2026.\footnotemark[1]\quad This version: December 18, 2026.
 \end{center}
-\vspace{0.5\baselineskip}
+\footnotetext[1]{\fontsize{7.2}{8.3}\selectfont Public chronology of this and other claims on effective digit-pattern bounds for algebraic numbers (all public timestamps in UTC):
+\begin{itemize}[leftmargin=1.1em,topsep=1pt,itemsep=0.5pt,parsep=0pt]
+\item \textbf{2026-12-10, 18:47:33 UTC \& 18:52:32 UTC --- Present paper (GitHub \& Zenodo / DataCite DOI, first public release):} Public GitHub repository created at 18:47:33 UTC (\href{https://github.com/david44hello/paper_block-complexity-algebraic-numbers-effective}{GitHub}); Zenodo first version published at 18:52:32 UTC (\href{https://doi.org/10.5281/zenodo.25066954}{doi:10.5281/zenodo.25066954}), updated at 18:59:47 UTC (\href{https://doi.org/10.5281/zenodo.25067226}{doi:10.5281/zenodo.25067226} --- latest version at \href{https://doi.org/10.5281/zenodo.25066953}{doi:10.5281/zenodo.25066953}).
+\item \textbf{2026-12-10, 20:24:13 UTC --- Present paper (Hexagon Math):} Published as \href{https://hexagonmath.org/2612.01123}{hexagon:2612.01123v1} (durable URL resolving to the latest version).
+\item \textbf{2026-12-11, 03:26:27 UTC --- Present paper (GitHub Lean~4):} Machine-checked Lean~4 formalization of 16 unconditional structural targets published on GitHub (\href{https://github.com/david44hello/paper_block-complexity-algebraic-numbers-effective/tree/v2/lean}{Lean source}).
+\item \textbf{2026-12-14, 23:28:43 UTC \& 2026-12-15, 09:46:24 UTC --- Moenius~\cite{Moenius2026a,Moenius2026b} (Zenodo):} Companion preprints on unconditional digit-change counts (\href{https://doi.org/10.5281/zenodo.25216055}{doi:10.5281/zenodo.25216055} at $+4\,\mathrm{d}\,4\,\mathrm{h}\,36\,\mathrm{m}$ after our Zenodo release; \href{https://doi.org/10.5281/zenodo.25231134}{doi:10.5281/zenodo.25231134} at $+4\,\mathrm{d}\,14\,\mathrm{h}\,53\,\mathrm{m}$).
+\item \textbf{2026-12-15, 10:14:43 UTC (v1) \& 2026-12-17, 02:43:54 UTC (v2) --- Moenius~\cite{Moenius2026c} (Zenodo):} Conditional digit-change lower bound under a refined $abc$ conjecture (\href{https://doi.org/10.5281/zenodo.25232292}{doi:10.5281/zenodo.25232292} and \href{https://doi.org/10.5281/zenodo.25312775}{doi:10.5281/zenodo.25312775} --- latest version at \href{https://doi.org/10.5281/zenodo.25232291}{doi:10.5281/zenodo.25232291} at $+4\,\mathrm{d}\,15\,\mathrm{h}\,22\,\mathrm{m}$ and $+6\,\mathrm{d}\,7\,\mathrm{h}\,51\,\mathrm{m}$ after our Zenodo release). Section~1 of~\cite{Moenius2026c} calls our December~10 release ``Concurrent work'' and omits the December~10 day from its bibliography.
+\end{itemize}
+\emph{Scope distinction:} \cite{Moenius2026c} proves a conditional $\sqrt{N\log N}$ lower bound on consecutive digit changes (and binary ones/zeros) under a refined $abc$ conjecture, without treating block complexity, stammering prefixes, continued fractions, or explicit ceilings on individual runs and $v_b^{\mathrm{eff}}(\xi)$. The present paper proves effective, explicit superlinear block-complexity bounds $p(n,\xi,b)>Cn$ and base-uniform $p(n,\xi,b)>c(d)\,n(\log n)^{1/6}/(\log\log n)^{7/6}$ (answering Konyagin's 2008 question), explicit base-$b$ stammering bounds, explicit sublinear ceilings on individual runs giving $v_b^{\mathrm{eff}}(\xi)=0$ (answering Bennett--Bugeaud's 2012 open problem), and effective palindromic and stammering continued-fraction bounds for $d\ge3$.}
+\vspace{0.4\baselineskip}
 
 \begin{abstract}
-We prove that the block complexity of the base-$b$ expansion of a real algebraic irrational number of degree $d$ is effectively superlinear. Building on the effective Subspace and Ridout Theorems announced by Alp\"oge and an anonymous collaborator in December 2026, we show that for every $C\ge1$ the number of distinct blocks of $n$ digits exceeds $Cn$ for every $n$ beyond an explicit bound, and in fact exceeds $c(d)\,n(\log n)^{1/6}/(\log\log n)^{7/6}$ for every $n$ beyond an explicit threshold independent of $b$. This answers a question of Konyagin recorded by Bugeaud in 2008. We also give explicit bounds for stammering prefixes and runs of equal digits (settling Bennett and Bugeaud's open problem on the effective exponent $v_b^{\mathrm{eff}}$ for quadratic irrationals), and for palindromic and stammering prefixes of continued fractions when $d\ge3$. Previously these results were known only in ineffective form, apart from weaker explicit bounds.
+We prove that the block complexity of the base-$b$ expansion of a real algebraic irrational number of degree $d$ is effectively superlinear. Building on the effective Subspace and Ridout Theorems announced by Alp\"oge and an anonymous collaborator in December 2026, we show that for every $C\ge1$ the number of distinct blocks of $n$ digits exceeds $Cn$ for every $n$ beyond an explicit bound, and in fact exceeds $c(d)\,n(\log n)^{1/6}/(\log\log n)^{7/6}$ for every $n$ beyond an explicit threshold independent of $b$. This answers a question of Konyagin recorded by Bugeaud in 2008. We also give explicit bounds for stammering prefixes and runs of equal digits (settling Bennett and Bugeaud's open problem on the effective exponent $v_b^{\mathrm{eff}}$ for quadratic irrationals), and for palindromic and stammering prefixes of continued fractions when $d\ge3$. Previously these results were known only in ineffective form, apart from weaker explicit bounds. Selected results of this paper are formalized in Lean.\footnotemark[2]
 \end{abstract}
+\footnotetext[2]{\fontsize{7.2}{8.3}\selectfont Selected structural lemmas of this paper are formalized in Lean~4 with zero custom axioms and checked with \texttt{lake comparator} and \texttt{nanoda}~0.4.32. Lean source: \url{https://github.com/david44hello/paper_block-complexity-algebraic-numbers-effective/tree/v2/lean} (Details: 16 unconditional Comparator targets covering base-$b$ stammering certificates, Lemma~\ref{lem:algebraic} separation, Lemma~\ref{lem:trace} height-box and trace descent, Morse--Hedlund and irrational complexity, continued-fraction palindrome and stammering structural lemmas, and the logarithmic complexity transfer of Theorem~\ref{thm:complexity}(2), plus an isolated conditional companion for Ridout/Subspace interfaces; the full effective Theorems~\ref{thm:stammer}--\ref{thm:cf}, Proposition~\ref{prop:ridout2}, and Galois-conjugate frame assembly remain outside the Lean formalization.)}
+\setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
 
@@ -100,7 +114,7 @@ where the digits do not end in an infinite string of $b-1$, and let $\bu(\xi,b)=
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,lab/.style={font=\footnotesize},tiny/.style={font=\scriptsize}]
-\node[font=\small\bfseries] at (3.20,4.50) {Before this paper};
+\node[font=\small\bfseries] at (3.20,4.50) {Previously known};
 \draw[black!45,rounded corners=3pt] (0,0) rectangle (6.40,4.20);
 \fill[priorgreen] (0.58,0.56) -- (5.45,3.62) -- (0.58,3.62) -- cycle;
 \fill[failred!12] (0.58,0.56) -- (6.05,0.56) -- (6.05,1.92) -- cycle;
@@ -126,7 +140,7 @@ where the digits do not end in an infinite string of $b-1$, and let $\bu(\xi,b)=
 \node[tiny,align=center,text=black!65] at (7.45,1.56) {Subspace \&\\[-1pt]Ridout};
 
 \begin{scope}[xshift=8.50cm]
-\node[font=\small\bfseries] at (3.20,4.50) {After this paper};
+\node[font=\small\bfseries] at (3.20,4.50) {This paper};
 \draw[black!45,rounded corners=3pt] (0,0) rectangle (6.40,4.20);
 \fill[priorgreen] (0.58,0.56) -- (3.20,2.206) -- (3.20,3.62) -- (0.58,3.62) -- cycle;
 \fill[failred!12] (0.58,0.56) -- (6.05,0.56) -- (6.05,1.92) -- cycle;
@@ -152,7 +166,7 @@ where the digits do not end in an infinite string of $b-1$, and let $\bu(\xi,b)=
 \node[tiny,align=center] at (3.20,-0.46) {$p(n,\xi,b)/n\to\infty$, but known proofs give no bound\\on $n_0$ with $p(n,\xi,b)>Cn$ for $n\ge n_0$};
 \node[tiny,align=center] at (11.70,-0.46) {$p(n,\xi,b)>Cn$ for every $n\ge\Ncomp(C)$,\\and $>c(d)\,n(\log n)^{1/6}/(\log\log n)^{7/6}$ (all $b\ge2$)};
 \end{tikzpicture}
-\caption{The block complexity $p(n,\xi,b)$ of the base-$b$ expansion of a real algebraic irrational number $\xi$, schematically, against $n$. Before: $p(n,\xi,b)$ lies above an explicit line $(1+1/M)n$ (Bugeaud~\cite{Bugeaud2008}) and $p(n,\xi,b)/n\to\infty$ (Adamczewski and Bugeaud~\cite{AdamczewskiBugeaud2007}), but for $C>1+1/M$ the threshold $n_0$ is not effectively bounded by those proofs (represented by the sliding line); Konyagin asked for an effective version in 2008. After: the region below the line $Cn$ is excluded for every $n\ge\Ncomp(C)$, a computable threshold (Theorem~\ref{thm:complexity}(1)), and inverting the single-exponential bound of Proposition~\ref{prop:ridout2} yields an explicit, base-uniform superlinear lower bound holding for every $n\ge N_0(d,\Pxi)$ (Theorem~\ref{thm:complexity}(2)).}
+\caption{The block complexity $p(n,\xi,b)$ of the base-$b$ expansion of a real algebraic irrational number $\xi$, schematically, against $n$. Previously known: $p(n,\xi,b)$ lies above an explicit line $(1+1/M)n$ (Bugeaud~\cite{Bugeaud2008}) and $p(n,\xi,b)/n\to\infty$ (Adamczewski and Bugeaud~\cite{AdamczewskiBugeaud2007}), but for $C>1+1/M$ the threshold $n_0$ is not effectively bounded by those proofs (represented by the sliding line); Konyagin asked for an effective version in 2008. This paper: the region below the line $Cn$ is excluded for every $n\ge\Ncomp(C)$, a computable threshold (Theorem~\ref{thm:complexity}(1)), and inverting the single-exponential bound of Proposition~\ref{prop:ridout2} yields an explicit, base-uniform superlinear lower bound holding for every $n\ge N_0(d,\Pxi)$ (Theorem~\ref{thm:complexity}(2)).}
 \label{fig:complexity}
 \end{figure}
 
@@ -210,7 +224,7 @@ Let $\xi$ be as above.
 \end{theorem}
 Part~(1) is proved in Section~\ref{sec:runs}, and Part~(2) is proved in Section~\ref{sec:smaller}.
 
-Theorem~\ref{thm:runs} concerns the positions of digit changes. For the total number of digit changes among the first $n$ digits, Theorem~\ref{thm:runs}(2) yields a base-uniform lower bound $\gg (\log n)^{7/6}/(\log\log n)^{7/6}$, which strictly improves Bugeaud~\cite[Theorem~1]{Bugeaud2007} whenever $b$ has at least three distinct prime factors, whereas Bugeaud and Evertse~\cite[Theorem~3.1]{BugeaudEvertse2008} give a stronger lower bound for every $b\ge2$ (Remark~\ref{rem:digitchanges}). The effective Ridout Theorem of~\cite{Alpoge2026} also determines the effective exponent $v_b^{\mathrm{eff}}(\xi)$ of Bennett and Bugeaud~\cite[p.~260]{BennettBugeaud2012}, defined as the infimum of the real numbers $v$ for which $\|b^n\xi\|>c\,b^{-vn}$ holds for all $n\ge1$ with an effectively computable $c>0$ (where $\|x\|$ is the distance from $x$ to the nearest integer). By Theorem~\ref{thm:runs}(1), $v_b^{\mathrm{eff}}(\xi)=0$ for every base $b\ge2$ (Remark~\ref{rem:vbeff}), answering in a strong form their open problem for quadratic $\xi$~\cite[p.~262]{BennettBugeaud2012}.
+Theorem~\ref{thm:runs} concerns the positions of digit changes. For the total number of digit changes among the first $n$ digits, Theorem~\ref{thm:runs}(2) yields a base-uniform lower bound $\gg (\log n)^{7/6}/(\log\log n)^{7/6}$, which strictly improves Bugeaud~\cite[Theorem~1]{Bugeaud2007} whenever $b$ has at least three distinct prime factors, whereas Bugeaud and Evertse~\cite[Theorem~3.1]{BugeaudEvertse2008} give a stronger lower bound for every $b\ge2$ (Remark~\ref{rem:digitchanges}). The effective Ridout Theorem of~\cite{Alpoge2026} also determines the effective exponent $v_b^{\mathrm{eff}}(\xi)$ of Bennett and Bugeaud~\cite[p.~260]{BennettBugeaud2012}, defined as the infimum of the real numbers $v$ for which $\|b^n\xi\|>c\,b^{-vn}$ holds for all $n\ge1$ with an effectively computable $c>0$ (where $\|x\|$ is the distance from $x$ to the nearest integer). By Theorem~\ref{thm:runs}(1), $v_b^{\mathrm{eff}}(\xi)=0$ for every base $b\ge2$ (Remark~\ref{rem:vbeff}), answering in a strong form their open problem for quadratic $\xi$~\cite[p.~262]{BennettBugeaud2012}. Subsequent to this paper's December~10, 2026 public release, preprints by Moenius~\cite{Moenius2026a,Moenius2026b,Moenius2026c} appeared on Zenodo (December~14--17, 2026) proving unconditional and refined-$abc$-conditional lower bounds on consecutive digit-change counts; those preprints do not treat block complexity, stammering prefixes, continued fractions, or explicit ceilings on individual runs and $v_b^{\mathrm{eff}}(\xi)$ (see the public chronology in Footnote~1).
 
 For continued fractions, write $\xi=[a_0;a_1,a_2,\dots]$ with convergents $p_k/q_k$. Quadratic irrationals have eventually periodic expansions (Lagrange), so the following needs $d\ge3$.
 
@@ -233,7 +247,7 @@ Our proofs follow Adamczewski and Bugeaud~\cite{AdamczewskiBugeaud2007,Adamczews
 \renewcommand{\arraystretch}{1.25}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{5.4cm}}
 \toprule
- & \textbf{Before this paper} & \textbf{After this paper} \\
+ & \textbf{Previously known} & \textbf{This paper} \\
 \midrule
 Block complexity $p(n,\xi,b)$ & $p(n,\xi,b)-n\to\infty$~\cite{FerencziMauduit1997} and $p(n,\xi,b)/n\to\infty$~\cite{AdamczewskiBugeaud2007}, ineffective; $\limsup p(n)/(n(\log n)^\zeta)=\infty$ ($\zeta<1/11$~\cite{BugeaudEvertse2008}, $\zeta<1/2$~\cite{Stephan2026a,Stephan2026b}), ineffective; $p(n,\xi,b)\ge(1+1/M)n$, explicit and $b$-uniform~\cite[Theorem~2]{Bugeaud2008}; effective $p/n\to\infty$ asked by Konyagin~\cite{Bugeaud2008}. & $p(n,\xi,b)>Cn$ for all $n\ge\Ncomp(C)$, explicit, for every $C\ge1$; and\newline $p(n,\xi,b)>c(d)\,n(\log n)^{1/6}/(\log\log n)^{7/6}$ for all $n\ge N_0(d,\Pxi)$ and every $b\ge2$ (Theorem~\ref{thm:complexity}, Proposition~\ref{prop:ridout2}). \\
 Stammering prefixes in base $b$ & No infinite family with $r/s$ bounded, $t/s$ bounded away from $0$ and $s\to\infty$, ineffective~\cite{AdamczewskiBugeaudLuca2004,AdamczewskiBugeaud2007}. Effectively, no stammering prefix has $t>(d-1-\tau)(r+s)+O(1)$, where $\tau=0$ (Liouville) or, for $d\ge3$, $\tau>0$ is small and effectively computable~\cite{Feldman1971}. & For every $\eta>0$, an explicit bound $r+s+t\le\Nstam(\eta)$ whenever $t\ge\eta(r+s)$, non-increasing in $b\ge2$ (Theorem~\ref{thm:stammer}, Section~\ref{sec:discussion}). \\
@@ -242,7 +256,7 @@ Continued fractions, $d\ge3$ & Finitely many palindromic prefixes~\cite{Adamczew
 \bottomrule
 \end{tabular}
 \medskip
-\caption{Before and after this paper, for a real algebraic irrational number $\xi$ of degree $d$. All results of this paper build on the effective Subspace and Ridout Theorems announced by Alp\"oge and an anonymous collaborator~\cite{Alpoge2026}.}
+\caption{Summary of previously known results and the main results of this paper, for a real algebraic irrational number $\xi$ of degree $d$. All results of this paper build on the effective Subspace and Ridout Theorems announced by Alp\"oge and an anonymous collaborator~\cite{Alpoge2026}.}
 \label{tab:beforeafter}
 \end{table}
 
@@ -959,7 +973,7 @@ The note~\cite[\S10]{FortyOne2026} remarks that Ridout's theorem is close to a s
 It is not known whether the partial quotients of a real algebraic number of degree at least~$3$ can be bounded; they are conjectured to be unbounded~\cite[\S1]{AdamczewskiBugeaud2005}.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \appendix
 
@@ -1093,6 +1107,15 @@ S.~Ferenczi and C.~Mauduit, \emph{Transcendence of numbers with a low complexity
 
 \bibitem{GoelNormForms2026}
 D.~Goel, \emph{Norm Form and Decomposable Form Equations Are Effectively Solvable}, December 2026. \\ Hexagon (\texttt{2612.01090}): \url{https://hexagonmath.org/2612.01090} \\ Zenodo: \url{https://doi.org/10.5281/zenodo.25027347}
+
+\bibitem{Moenius2026a}
+M.~Moenius, \emph{Digit changes and ones in expansions of algebraic irrationals}, preprint, Zenodo, December 2026 (published 14 December 2026, 23:28:43 UTC), \url{https://doi.org/10.5281/zenodo.25216055}
+
+\bibitem{Moenius2026b}
+M.~Moenius, \emph{Algebraic irrationals have superpolylogarithmically many digit changes}, preprint, Zenodo, December 2026 (published 15 December 2026, 09:46:24 UTC), \url{https://doi.org/10.5281/zenodo.25231134}
+
+\bibitem{Moenius2026c}
+M.~Moenius, \emph{A conditional lower bound for digit changes of algebraic irrationals under a refined abc conjecture}, preprint, Zenodo, December 2026 (v1 published 15 December 2026, 10:14:43 UTC; v2 published 17 December 2026, 02:43:54 UTC), \url{https://doi.org/10.5281/zenodo.25232291}
 
 \bibitem{MorseHedlund1938}
 M.~Morse and G.~A.~Hedlund, \emph{Symbolic dynamics}, Amer. J. Math. \textbf{60} (1938), 815--866.
