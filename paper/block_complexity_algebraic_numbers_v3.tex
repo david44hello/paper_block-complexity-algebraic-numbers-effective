@@ -27,7 +27,7 @@
 \newunicodechar{α}{\ensuremath{\alpha}}
 \newunicodechar{ε}{\ensuremath{\varepsilon}}
 \usepackage{cite}
-\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
 
 \dimen\footins=9.2in
 \skip\footins=6pt plus 4pt minus 2pt
@@ -83,7 +83,7 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 9, 2026.\footnotemark[1]\quad This version: December 18, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25066954}{First version: December 9, 2026.}\footnotemark[1]\quad This version: December 20, 2026.
 \end{center}
 \footnotetext[1]{\fontsize{7.2}{8.3}\selectfont Public chronology of this and other claims on effective digit-pattern bounds for algebraic numbers (all public timestamps in UTC):
 \begin{itemize}[leftmargin=1.1em,topsep=1pt,itemsep=0.5pt,parsep=0pt]
@@ -92,6 +92,8 @@
 \item \textbf{2026-12-11, 03:26:27 UTC --- Present paper (GitHub Lean~4):} Machine-checked Lean~4 formalization of 16 unconditional structural targets published on GitHub (\href{https://github.com/david44hello/paper_block-complexity-algebraic-numbers-effective/tree/v2/lean}{Lean source}).
 \item \textbf{2026-12-14, 23:28:43 UTC \& 2026-12-15, 09:46:24 UTC --- Moenius~\cite{Moenius2026a,Moenius2026b} (Zenodo):} Companion preprints on unconditional digit-change counts (\href{https://doi.org/10.5281/zenodo.25216055}{doi:10.5281/zenodo.25216055} at $+4\,\mathrm{d}\,4\,\mathrm{h}\,36\,\mathrm{m}$ after our Zenodo release; \href{https://doi.org/10.5281/zenodo.25231134}{doi:10.5281/zenodo.25231134} at $+4\,\mathrm{d}\,14\,\mathrm{h}\,53\,\mathrm{m}$).
 \item \textbf{2026-12-15, 10:14:43 UTC (v1) \& 2026-12-17, 02:43:54 UTC (v2) --- Moenius~\cite{Moenius2026c} (Zenodo):} Conditional digit-change lower bound under a refined $abc$ conjecture (\href{https://doi.org/10.5281/zenodo.25232292}{doi:10.5281/zenodo.25232292} and \href{https://doi.org/10.5281/zenodo.25312775}{doi:10.5281/zenodo.25312775} --- latest version at \href{https://doi.org/10.5281/zenodo.25232291}{doi:10.5281/zenodo.25232291} at $+4\,\mathrm{d}\,15\,\mathrm{h}\,22\,\mathrm{m}$ and $+6\,\mathrm{d}\,7\,\mathrm{h}\,51\,\mathrm{m}$ after our Zenodo release). Section~1 of~\cite{Moenius2026c} calls our December~10 release ``Concurrent work'' and omits the December~10 day from its bibliography.
+\item \textbf{2026-12-18, 14:54--14:56 UTC --- Present paper (\texttt{v2}, GitHub, Zenodo \& Hexagon):} Posted at \href{https://github.com/david44hello/paper_block-complexity-algebraic-numbers-effective/tree/v2}{GitHub (\texttt{v2})} and Zenodo (\href{https://doi.org/10.5281/zenodo.25387969}{doi:10.5281/zenodo.25387969}); mirrored on Hexagon (\href{https://hexagonmath.org/2612.01123v2}{hexagon:2612.01123v2}, 2026-12-19, 01:30:23 UTC).
+\item \textbf{2026-12-20, 23:20--23:25 UTC --- Present paper (\texttt{v3}, GitHub \& Zenodo):} Posted at \href{https://github.com/david44hello/paper_block-complexity-algebraic-numbers-effective/tree/v3}{GitHub (\texttt{v3})} and Zenodo (\href{https://doi.org/10.5281/zenodo.25466063}{doi:10.5281/zenodo.25466063}); \href{https://github.com/david44hello/paper_block-complexity-algebraic-numbers-effective/tree/main/timestamps}{timestamp proofs} on GitHub.
 \end{itemize}
 \emph{Scope distinction:} \cite{Moenius2026c} proves a conditional $\sqrt{N\log N}$ lower bound on consecutive digit changes (and binary ones/zeros) under a refined $abc$ conjecture, without treating block complexity, stammering prefixes, continued fractions, or explicit ceilings on individual runs and $v_b^{\mathrm{eff}}(\xi)$. The present paper proves effective, explicit superlinear block-complexity bounds $p(n,\xi,b)>Cn$ and base-uniform $p(n,\xi,b)>c(d)\,n(\log n)^{1/6}/(\log\log n)^{7/6}$ (answering Konyagin's 2008 question), explicit base-$b$ stammering bounds, explicit sublinear ceilings on individual runs giving $v_b^{\mathrm{eff}}(\xi)=0$ (answering Bennett--Bugeaud's 2012 open problem), and effective palindromic and stammering continued-fraction bounds for $d\ge3$.}
 \vspace{0.4\baselineskip}
@@ -177,6 +179,8 @@ Borel~\cite{Borel1950} conjectured that the expansion of a real algebraic irrati
 Both results are ineffective: for a given $C>0$, their proofs give no way to compute $n_1$ with $p(n,\xi,b)\ge n+C$ for $n\ge n_1$, or $n_2$ with $p(n,\xi,b)\ge Cn$ for $n\ge n_2$~\cite[p.~230]{Bugeaud2008}. In 2008 Bugeaud strengthened and made explicit the result of Ferenczi and Mauduit, proving $p(n,\xi,b)\ge(1+1/M)\,n$ for every $n\ge1$, with $M$ explicit in terms of the degree and height of $\xi$ and independent of $b$~\cite[Theorem~2]{Bugeaud2008}. About~\eqref{eq:AB} he wrote~\cite[p.~230]{Bugeaud2008}: ``The question whether (1.2) can be made effective was posed to me by Sergei Konyagin at the conference on uniform distribution held in Luminy in January 2008'', and, after his results~\cite[p.~231]{Bugeaud2008}: ``Unfortunately, the present methods do not seem to be powerful enough to get an effective version of (1.2).'' He repeated this in 2011~\cite[p.~53]{Bugeaud2011} and noted the ineffectivity again in his monograph~\cite[\S8.8, p.~192]{Bugeaud2012}. His methods rest on the quantitative Subspace Theorem, which bounds the number of exceptional subspaces but not the heights of the solutions.
 
 Faster growth is known along subsequences: Bugeaud and Evertse~\cite[Theorem~2.1]{BugeaudEvertse2008} proved that $p(n,\xi,b)$ divided by $n(\log n)^{\zeta}$ is unbounded for every $\zeta<1/11$, and Stephan~\cite{Stephan2026a,Stephan2026b} extended this to $\zeta<1/4$ and then to $\zeta<1/2$. These are statements of a different kind from~\eqref{eq:AB}, which concerns every large $n$: both Bugeaud--Evertse and Stephan rely on quantitative Subspace or interval-count bounds whose subspaces and intervals are explicit in number but not effectively localized~\cite[\S2]{Stephan2026b}, yielding $\limsup$ bounds along unspecified subsequences. Here we make~\eqref{eq:AB} itself effective, and in fact obtain an explicit, base-uniform lower bound exceeding $c(d)\,n(\log n)^{1/6}/(\log\log n)^{7/6}$ for \emph{every} sufficiently large $n$.
+
+A complementary line of recent work determines what Ridout-type Diophantine bounds alone can force for subword complexity, and extends these methods to~$\pi$. Yu~\cite{Yu2026c} proves that every aperiodic infinite word over a finite alphabet obeying the asymptotic factor-separation bound $L\le(j-i)+o(j)$ satisfies the sharp combinatorial threshold $\liminf_{k\to\infty}p(k,\mathbf w)/k\ge3$, already attained over $\{0,1\}$ by the Thue--Morse word and a signed-separated morphic image. By Ridout's theorem, this applies unconditionally to $\bu(\xi,b)$ for every real algebraic irrational~$\xi$ and every base $b\ge2$, showing both that Ridout's theorem alone yields slope~$3$ and that asymptotic factor separation stops at slope~$3$ without Subspace-type tools. In parallel work for~$\pi$, Yu proves ineffectively that the base-$b$ irrationality exponent satisfies $\mu_b(\pi)=1$ (equivalently $v_b(\pi)=0$) with super-logarithmic digit-change counts in every base $b\ge2$~\cite{Yu2026a}, establishes a full two-sided Ridout theorem for~$\pi$ implying $\limsup_{k\to\infty}p(k,\pi,b)/k\ge2$ (and, combined with the factor-separation theorem of~\cite{Yu2026c}, $\liminf_{k\to\infty}p(k,\pi,b)/k\ge3$), and constructs uncountably many transcendental numbers satisfying all finite-prime Ridout inequalities whose empirical digit distributions still achieve every shift-invariant probability measure as a subsequential limit~\cite{Yu2026b}.
 
 Using the archimedean Subspace Theorem~\cite{Schmidt1980}, Adamczewski and Bugeaud also proved two transcendence criteria for continued fractions: the continued fraction expansion of a real algebraic number of degree at least $3$ cannot begin with arbitrarily long palindromes~\cite[Theorem~2.1]{AdamczewskiBugeaud2007pal}, nor with arbitrarily long squares $UU$; under growth conditions on the denominators of the convergents, shorter stammering repetitions are excluded as well~\cite[Theorems~1 and~2]{AdamczewskiBugeaud2005}. These proofs are again ineffective, and we make them effective below.
 
@@ -568,7 +572,7 @@ Comparing with Bugeaud~\cite[Theorem~1]{Bugeaud2007}, which gives order $(\log n
 
 \begin{remark}[The effective exponent of Bennett and Bugeaud]\label{rem:vbeff}
 Write $\|x\|$ for the distance from $x\in\R$ to the nearest integer. Bennett and Bugeaud~\cite[p.~260]{BennettBugeaud2012} define $v_b^{\mathrm{eff}}(\xi)$ as the infimum of the real numbers $v$ for which there is an effectively computable $c(\xi,v)>0$ with $\|b^n\xi\|>c(\xi,v)\,b^{-vn}$ for every $n\ge1$; the results of Fel'dman and of Bennett and Bugeaud quoted in Section~\ref{sec:intro} give $v_b^{\mathrm{eff}}(\xi)\le d-1-\tau$ with some $\tau>0$. Fel'dman states his result for rational approximations to $\xi$, and Bennett and Bugeaud state theirs for $\|b^n\xi\|$; applied to the number $(b-1)\xi$, either gives the bound $(d-1-\tau)n+O(1)$ for runs quoted in Section~\ref{sec:intro}, since $\|(b-1)b^n\xi\|\le(b-1)b^{-\lambda}$ for a run of length $\lambda$ after position $n$.
-If $\|b^n\xi\|<b^{-k}$ for an integer $k\ge1$, then the digits $u_{n+1},\dots,u_{n+k}$ are all $0$ or all $b-1$. Hence Theorem~\ref{thm:runs}(1) gives $\|b^n\xi\|\ge b^{-3-1/(\nu+1)}\,b^{-n/(\nu+1)}$ for $n\ge\Nrun(d,\Pxi,b,\nu)$, and Lemma~\ref{lem:algebraic}(3) gives $\|b^n\xi\|\ge b^{-(d-1)n}/\bigl(d(2\Pxi)^d\bigr)$ for every $n\ge1$. For $v=1/(\nu+1)$ one may take $c(\xi,v)=\frac12\min\bigl(b^{-4},\,b^{-(d-1)\Nrun}/(d(2\Pxi)^d)\bigr)$, with $\Nrun=\Nrun(d,\Pxi,b,\nu)$. So $v_b^{\mathrm{eff}}(\xi)\le1/(\nu+1)$ for every integer $\nu\ge0$; as $\|b^n\xi\|\le\frac12$, also $v_b^{\mathrm{eff}}(\xi)\ge0$, and so $v_b^{\mathrm{eff}}(\xi)=0$ for every $b\ge2$ and every real algebraic irrational $\xi$. Moreover, applying Theorem~\ref{thm:runs}(2) with $A'=A+1$ and $k=\lfloor A'\,n(\log\log n)^{7/6}/(\log n)^{1/6}\rfloor\ge A\,n(\log\log n)^{7/6}/(\log n)^{1/6}$ gives the explicit, base-uniform bound
+If $\|b^n\xi\|<b^{-k}$ for an integer $k\ge1$, then the digits $u_{n+1},\dots,u_{n+k}$ are all $0$ or all $b-1$. Hence Theorem~\ref{thm:runs}(1) gives $\|b^n\xi\|\ge b^{-3-1/(\nu+1)}\,b^{-n/(\nu+1)}$ for $n\ge\Nrun(d,\Pxi,b,\nu)$, and Lemma~\ref{lem:algebraic}(3) gives $\|b^n\xi\|\ge b^{-(d-1)n}/\bigl(d(2\Pxi)^d\bigr)$ for every $n\ge1$. For $v=1/(\nu+1)$ one may take $c(\xi,v)=\frac12\min\bigl(b^{-4},\,b^{-(d-1)\Nrun}/(d(2\Pxi)^d)\bigr)$, with $\Nrun=\Nrun(d,\Pxi,b,\nu)$. So $v_b^{\mathrm{eff}}(\xi)\le1/(\nu+1)$ for every integer $\nu\ge0$; as $\|b^n\xi\|\le\frac12$, also $v_b^{\mathrm{eff}}(\xi)\ge0$, and so $v_b^{\mathrm{eff}}(\xi)=0$ for every $b\ge2$ and every real algebraic irrational $\xi$ (compare the ineffective bound $v_b(\pi)=0$, equivalently $\mu_b(\pi)=1$, proved for $\pi$ in~\cite{Yu2026a}). Moreover, applying Theorem~\ref{thm:runs}(2) with $A'=A+1$ and $k=\lfloor A'\,n(\log\log n)^{7/6}/(\log n)^{1/6}\rfloor\ge A\,n(\log\log n)^{7/6}/(\log n)^{1/6}$ gives the explicit, base-uniform bound
 \[
   \|b^n\xi\|\ge b^{-A'\,n(\log\log n)^{7/6}/(\log n)^{1/6}}\qquad\text{for every }n\ge A'(d,\Pxi)\text{ and every }b\ge2.
 \]
@@ -973,7 +977,9 @@ The note~\cite[\S10]{FortyOne2026} remarks that Ridout's theorem is close to a s
 It is not known whether the partial quotients of a real algebraic number of degree at least~$3$ can be bounded; they are conjectured to be unbounded~\cite[\S1]{AdamczewskiBugeaud2005}.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+We thank Yin-Kai Yu for correspondence and for bringing~\cite{Yu2026a,Yu2026b,Yu2026c} to our attention.
+
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \appendix
 
@@ -1137,6 +1143,15 @@ R.~Stephan, \emph{The exponent $1/4$ in three complexity bounds: integer bases, 
 
 \bibitem{Stephan2026b}
 R.~Stephan, \emph{The Evertse--Ferretti interval result for a set of weights, and the exponent $1/2$ in three complexity bounds}, preprint, arXiv:2611.16536, 2026.
+
+\bibitem{Yu2026a}
+Y.-K.~Yu, \emph{The base-$b$ irrationality exponent of $\pi$ is one}, preprint, \href{https://arxiv.org/abs/2612.06532}{arXiv:2612.06532}, December 2026.
+
+\bibitem{Yu2026b}
+Y.-K.~Yu, \emph{Ridout's theorem for $\pi$}, preprint, \href{https://arxiv.org/abs/2612.11441}{arXiv:2612.11441}, December 2026.
+
+\bibitem{Yu2026c}
+Y.-K.~Yu, \emph{Separated words have complexity at least $3k$}, preprint, December 2026. \\ Web edition: \url{https://www.yykspace.com/math/papers/03-complexity-repetition-dichotomy/} \\ GitHub: \url{https://github.com/YinkaiYu/math/tree/main/papers/03-complexity-repetition-dichotomy}
 
 \end{thebibliography}
 

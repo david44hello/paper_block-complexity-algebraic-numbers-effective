@@ -1,11 +1,12 @@
 # The Block Complexity of Algebraic Numbers Is Effectively Superlinear
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (First version: December 10, 2026; This version: December 18, 2026)  
-**Preprint:** [Zenodo (latest version): 10.5281/zenodo.25066953](https://doi.org/10.5281/zenodo.25066953) · [Hexagon: 2612.01123](https://hexagonmath.org/2612.01123)  
-**Lean 4 formalization (`v2`):** https://github.com/david44hello/paper_block-complexity-algebraic-numbers-effective/tree/v2/lean
+**Version:** `v3` (First version: December 9, 2026; This version: December 20, 2026)  
+**Preprint:** [Zenodo (`v3`): 10.5281/zenodo.25466063](https://doi.org/10.5281/zenodo.25466063) · [Zenodo (latest version): 10.5281/zenodo.25066953](https://doi.org/10.5281/zenodo.25066953) · [Hexagon: 2612.01123](https://hexagonmath.org/2612.01123)  
+**Lean 4 formalization (`v2`, unchanged):** https://github.com/david44hello/paper_block-complexity-algebraic-numbers-effective/tree/v2/lean  
+**Cryptographic Timestamps:** https://github.com/david44hello/paper_block-complexity-algebraic-numbers-effective/tree/main/timestamps
 
-[Read the v2 paper](paper/block_complexity_algebraic_numbers_v2.pdf) · [v2 LaTeX source](paper/block_complexity_algebraic_numbers_v2.tex)
+[Read the v3 paper](paper/block_complexity_algebraic_numbers_v3.pdf) · [v3 LaTeX source](paper/block_complexity_algebraic_numbers_v3.tex)
 
 ## Abstract
 
@@ -13,13 +14,13 @@ We prove that the block complexity of the base-b expansion of a real algebraic i
 
 ## Lean 4 Formalization
 
-Selected structural lemmas of this paper are formalized in [`lean/`](lean/) in Lean 4 with zero custom axioms and checked with `lake comparator` and `nanoda 0.4.32`: 16 unconditional Comparator targets covering base-b stammering certificates, Lemma 2.3 separation, Lemma 2.4 height-box and trace descent, Morse–Hedlund and irrational complexity, continued-fraction palindrome and stammering structural lemmas, and the logarithmic complexity transfer of Theorem 1.2(2), plus an isolated conditional companion for Ridout/Subspace interfaces; the full effective Theorems 1.1–1.4, Proposition 6.1, and Galois-conjugate frame assembly remain outside the Lean formalization. See [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for the exact scope and verification instructions.
+Selected structural lemmas of this paper are formalized in [`lean/`](lean/) in Lean 4 with zero custom axioms and checked with `lake comparator` and `nanoda 0.4.32`: 16 unconditional Comparator targets covering base-b stammering certificates, Lemma 2.3 separation, Lemma 2.4 height-box and trace descent, Morse–Hedlund and irrational complexity, continued-fraction palindrome and stammering structural lemmas, and the logarithmic complexity transfer of Theorem 1.2(2), plus an isolated conditional companion for Ridout/Subspace interfaces; the full effective Theorems 1.1–1.4, Proposition 6.1, and Galois-conjugate frame assembly remain outside the Lean formalization. See the documentation inside [`lean/`](lean/) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for the exact scope and verification instructions.
 
 ## Contents
 
-- [`paper/block_complexity_algebraic_numbers_v2.pdf`](paper/block_complexity_algebraic_numbers_v2.pdf) — Frozen `v2` preprint PDF (23 pages).
-- [`paper/block_complexity_algebraic_numbers_v2.tex`](paper/block_complexity_algebraic_numbers_v2.tex) — Single-file LaTeX source for `v2`.
-- [`lean/`](lean/) — Lean 4 formalization (`BlockComplexity` + isolated `Companion`, preserved byte-for-byte from `v2.01`).
+- [`paper/block_complexity_algebraic_numbers_v3.pdf`](paper/block_complexity_algebraic_numbers_v3.pdf) — Preprint PDF (`v3`, 24 pages).
+- [`paper/block_complexity_algebraic_numbers_v3.tex`](paper/block_complexity_algebraic_numbers_v3.tex) — Single-file LaTeX source for `v3`.
+- [`lean/`](lean/) — Lean 4 formalization (`BlockComplexity` + isolated `Companion`, preserved byte-for-byte from `v2` / `v2.01`).
 - [`SHA256SUMS`](SHA256SUMS) — Root SHA-256 manifest.
 
 ## License
