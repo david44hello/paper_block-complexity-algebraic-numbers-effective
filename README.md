@@ -1,12 +1,12 @@
 # The Block Complexity of Algebraic Numbers Is Effectively Superlinear
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v3` (First version: December 9, 2026; This version: December 20, 2026)  
-**Preprint:** [Zenodo (`v3`): 10.5281/zenodo.25466063](https://doi.org/10.5281/zenodo.25466063) · [Zenodo (latest version): 10.5281/zenodo.25066953](https://doi.org/10.5281/zenodo.25066953) · [Hexagon: 2612.01123](https://hexagonmath.org/2612.01123)  
+**Version:** `v4` (First version: December 9, 2026; This version: December 20, 2026)  
+**Preprint:** [Zenodo (`v4`): 10.5281/zenodo.25466678](https://doi.org/10.5281/zenodo.25466678) · [Zenodo (`v3`): 10.5281/zenodo.25466063](https://doi.org/10.5281/zenodo.25466063) · [Zenodo (latest version): 10.5281/zenodo.25066953](https://doi.org/10.5281/zenodo.25066953) · [Hexagon: 2612.01123](https://hexagonmath.org/2612.01123)  
 **Lean 4 formalization (`v2`, unchanged):** https://github.com/david44hello/paper_block-complexity-algebraic-numbers-effective/tree/v2/lean  
 **Cryptographic Timestamps:** https://github.com/david44hello/paper_block-complexity-algebraic-numbers-effective/tree/main/timestamps
 
-[Read the v3 paper](paper/block_complexity_algebraic_numbers_v3.pdf) · [v3 LaTeX source](paper/block_complexity_algebraic_numbers_v3.tex)
+[Read the v4 paper](paper/block_complexity_algebraic_numbers_v4.pdf) · [v4 LaTeX source](paper/block_complexity_algebraic_numbers_v4.tex)
 
 ## Abstract
 
@@ -18,8 +18,8 @@ Selected structural lemmas of this paper are formalized in [`lean/`](lean/) in L
 
 ## Contents
 
-- [`paper/block_complexity_algebraic_numbers_v3.pdf`](paper/block_complexity_algebraic_numbers_v3.pdf) — Preprint PDF (`v3`, 24 pages).
-- [`paper/block_complexity_algebraic_numbers_v3.tex`](paper/block_complexity_algebraic_numbers_v3.tex) — Single-file LaTeX source for `v3`.
+- [`paper/block_complexity_algebraic_numbers_v4.pdf`](paper/block_complexity_algebraic_numbers_v4.pdf) — Preprint PDF (`v4`, 24 pages).
+- [`paper/block_complexity_algebraic_numbers_v4.tex`](paper/block_complexity_algebraic_numbers_v4.tex) — Single-file LaTeX source for `v4`.
 - [`lean/`](lean/) — Lean 4 formalization (`BlockComplexity` + isolated `Companion`, preserved byte-for-byte from `v2` / `v2.01`).
 - [`SHA256SUMS`](SHA256SUMS) — Root SHA-256 manifest.
 
