@@ -33,7 +33,7 @@ Selected structural lemmas of this paper are formalized in [`lean/`](lean/) in L
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](timestamps/v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3/SHA256SUMS.txt`](timestamps/v3/SHA256SUMS.txt) (44 files: PDF, source archive, lean/) | RFC 3161 (DigiCert): `2026-12-20 23:23:08 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-20 23:23 UTC`)
+- **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](timestamps/v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3/SHA256SUMS.txt`](timestamps/v3/SHA256SUMS.txt) (44 files: PDF, source archive, lean/) | RFC 3161 (DigiCert): `2026-12-20 23:23:08 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #980993** (`2026-12-20 23:48:41 UTC`)
 - **`v4`** — [`timestamps/v4/TIMESTAMP_PROOF.md`](timestamps/v4/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v4/SHA256SUMS.txt`](timestamps/v4/SHA256SUMS.txt) (44 files: PDF, source archive, lean/) | RFC 3161 (DigiCert): `2026-12-20 23:46:58 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-20 23:46 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
